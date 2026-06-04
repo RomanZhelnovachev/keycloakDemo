@@ -18,7 +18,6 @@ public class JwtRoleConverter implements Converter<Jwt, Collection<GrantedAuthor
         if (realmAccess == null || !realmAccess.containsKey("roles")) {
             return List.of();
         }
-        @SuppressWarnings("unchecked")
         List<String> roles = (List<String>) realmAccess.get("roles");
         return roles.stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
